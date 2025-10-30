@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weather Dashboard MVP</title>
+  <style>
+    /* Basic Reset and Styling */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #87ceeb; /* default sky blue */
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    header {
+      padding: 1rem;
+      background-color: #005f73;
+      color: white;
+      width: 100%;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    main {
+      margin: 2rem auto;
+      padding: 1rem;
+      width: 90%;
+      max-width: 500px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    form {
+      display: flex;
+      margin-bottom: 1rem;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 0.5rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 4px 0 0 4px;
+      outline: none;
+    }
+    button {
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      border: none;
+      background-color: #0a9396;
+      color: white;
+      border-radius: 0 4px 4px 0;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #007f82;
+    }
+    #geoButton {
+      margin-top: 0.5rem;
+      background-color: #94d2bd;
+      border-radius: 5px;
+      padding: 0.5rem;
+      width: 100%;
+      font-weight: bold;
+    }
+    #geoButton:hover {
+      background-color: #7cc6b3;
+    }
+    .weather-info {
+      text-align: center;
+    }
+    .weather-info h2 {
+      margin: 0.5rem 0;
+    }
+    .icon {
+      width: 100px;
+      height: 100px;
+    }
+    .loading {
+      font-style: italic;
+      color: #555;
+      text-align: center;
+      margin-top: 1rem;
+    }
+    .error {
+      color: red;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 1rem;
+    }
+    @media (max-width: 500px) {
+      main {
+        width: 95%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>Live Weather Dashboard</header>
+  <main>
+    <form id="searchForm">
+      <input type="text" id="cityInput" placeholder="Enter city name..." required />
+      <button type="submit">Search</button>
+    </form>
+    <button id="geoButton">Use My Location</button>
+    <div id="loading" class="loading" style="display:none;">Loading...</div>
+    <div id="error" class="error" style="display:none;"></div>
+    <div id="weather" class="weather-info" style="display:none;">
+      <h2 id="cityName"></h2>
+      <img id="weatherIcon" class="icon" src="" alt="Weather icon" />
+      <p><strong>Temperature:</strong> <span id="temperature"></span>°C</p>
+      <p><strong>Condition:</strong> <span id="description"></span></p>
+      <p><strong>Humidity:</strong> <span id="humidity"></span>%</p>
+      <p><strong>Wind Speed:</strong> <span id="wind"></span> m/s</p>
+    </div>
+  </main>
+
+  <script>
+    const apiKey = 'YOUR_OPENWEATHERMAP_API_KEY'; // Replace with your API key
+    const weatherDiv = document.getElementById('weather');
+    const loadingDiv = document.getElementById('loading');
+    const errorDiv = document.getElementById('error');
+    const cityNameElem = document.getElementById('cityName');
+    const tempElem = document.getElementById('temperature');
+    const descElem = document.getElementById('description');
+    const humidityElem = document.getElementById('humidity');
